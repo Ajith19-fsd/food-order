@@ -1,0 +1,984 @@
+@import url('https://fonts.googleapis.com/css2?family=Carter+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Satisfy&display=swap');
+
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.web {
+    font-family: "Carter One", system-ui;
+}
+
+nav {
+    height: 85px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 20px;
+    align-items: center;
+    position: fixed;
+    background:rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+#menu-check {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.name {
+    font-size: 13px;
+    color: yellow;
+    text-shadow: 2px 2px 5px black;
+    cursor: pointer;
+}
+
+.links {
+    display: flex;
+    gap: 50px;
+}
+
+.logo img {
+    height: 80px;
+    width: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+a {
+    font-size: 30px;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    padding: 2px 12px;
+    border-radius: 15px;
+}
+
+a::before {
+    position: absolute;
+    left: 0px;
+    bottom: 0px;
+    content:"";
+    height: 0%;
+    width: 0%;
+    background-color: green;
+    transition: all 0.5s;
+    z-index: -1;
+    border-radius: 15px;
+}
+
+a::after {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    content:"";
+    height: 0%;
+    width: 0%;
+    background-color: red;
+    transition: all 0.5s;
+    z-index: -1;
+    border-radius: 15px;
+}
+
+a:hover::before {
+    height: 100%;
+    width: 100%;
+}
+
+a:hover::after {
+    height: 100%;
+    width: 100%;
+}
+
+.home {
+    background: url(https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/ce73eae82c113b111b9626329cd56fa5);
+    background-size: cover;
+    height: 732px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.content {
+    background:rgba(0,0,0,0.5);
+    border-radius: 15px;
+    width: 550px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-left: 80px;
+}
+
+.content h1 {
+    color: white;
+}
+
+span {
+    color: rgb(4, 255, 0);
+    font-size: 75px;
+}
+
+.top-line, .bottom-line, .left-line, .right-line {
+    position: absolute;
+    background: yellow;
+    box-shadow: 0px 0px 5px yellow;
+    border-radius: 15px;
+}
+
+.top-line {
+    top: 0;
+    left: -120px;
+    width: 120px;
+    height: 4px;
+    animation: topLine 3s linear infinite;
+}
+
+.bottom-line {
+    bottom: 0;
+    right: -120px;
+    width: 120px;
+    height: 4px;
+    animation: bottomLine 3s linear infinite;
+}
+
+.left-line {
+    left: 0;
+    bottom: -120px;
+    width: 4px;
+    height: 120px;
+    animation: leftLine 3s linear infinite;
+}
+
+.right-line {
+    right: 0;
+    top: -120px;
+    width: 4px;
+    height: 120px;
+    animation: rightLine 3s linear infinite;
+}
+
+@keyframes topLine {
+
+    from {
+        left: -120px;
+    }
+
+    to {
+        left: 550px;
+    }
+}
+
+@keyframes bottomLine {
+
+    from {
+        right: -120px;
+    }
+
+    to {
+        right: 550px;
+    }
+}
+
+@keyframes leftLine {
+
+    from {
+        bottom: -120px;
+    }
+
+    to {
+        bottom: 350px;
+    }
+}
+
+@keyframes rightLine {
+
+    from {
+        top: -120px;
+    }
+
+    to {
+        top: 350px;
+    }
+}
+
+.menu {
+    background: url(https://static.vecteezy.com/system/resources/previews/010/632/753/large_2x/blurred-image-at-the-restaurant-night-time-many-people-in-the-restaurant-eat-and-party-happy-relaxing-free-photo.jpg);
+    background-size: cover;
+    height: 732px;
+    display: flex;
+    align-items: center;
+    padding-top: 85px;
+    overflow: hidden;
+}
+
+.slider {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: slide 15s linear infinite;
+}
+
+.slider:hover {
+    animation-play-state: paused;
+}
+
+@keyframes slide {
+
+    from {
+        transform: translateX(0%);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 20px));
+    }
+
+}
+
+.card {
+    height: 500px;
+    width: 320px;
+    border-radius: 15px;
+    background-color: rgb(20, 98, 2);
+    text-align: center;
+    color: white;
+    font-family: "Oleo Script", system-ui;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+del {
+    color: gray;
+}
+
+.card h1 del {
+    margin-right: 10px;
+}
+
+button {
+    width: 150px;
+    height: 40px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: yellow;
+    cursor: pointer;
+}
+
+.card img {
+    width: 320px;
+    background-size: cover;
+    border-radius: 15px 15px 0px 0px;
+}
+
+.offer {
+    background: url(https://wallpapercat.com/w/full/d/3/a/584423-2200x1238-desktop-hd-restaurant-background-photo.jpg);
+    background-size: cover;
+    height: 732px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.off-bg {
+    position: absolute;
+    height: 650px;
+    width: 1250px;
+    border-radius: 15px;
+    z-index: -1;
+    top: 85px;
+}
+
+.off img {
+    width: 380px;
+    position: relative;
+    z-index: 2;
+    transition: 1s;
+    border-radius: 15px;
+    box-shadow: 0px 0px 100px black;
+    cursor: pointer;
+}
+
+.img1 {
+    position: absolute;
+    left: 437px;
+    top: 190px;
+    transform: scale(0.5);
+    animation: dish1 5s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+
+@keyframes dish1 {
+    from {
+        left: 437px;
+        top: 190px;
+        transform: scale(0.3);
+    }
+
+    to {
+        left: 0px;
+        top: 0px;
+        transform: scale(1);
+    }
+}
+
+.img2 {
+    position: absolute;
+    right: 433px;
+    top: 190px;
+    transform: scale(0.5);
+    animation: dish2 5s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+
+@keyframes dish2 {
+    from {
+        right: 433px;
+        top: 190px;
+        transform: scale(0.3);
+    }
+
+    to {
+        right: 0px;
+        top: 0px;
+        transform: scale(1);
+    }
+}
+
+.img3 {
+    position: absolute;
+    left: 437px;
+    bottom: 182px;
+    transform: scale(0.5);
+    animation: dish3 5s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+}
+
+@keyframes dish3 {
+    from {
+        left: 437px;
+        bottom: 182px;
+        transform: scale(0.3);
+    }
+
+    to {
+        left: 0px;
+        bottom: 0px;
+        transform: scale(1);
+    }
+}
+
+.img4 {
+    position: absolute;
+    right: 433px;
+    bottom: 182px;
+    transform: scale(0.5);
+    animation: dish4 5s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+}
+
+@keyframes dish4 {
+    from {
+        right: 433px;
+        bottom: 182px;
+        transform: scale(0.3);
+    }
+
+    to {
+        right: 0px;
+        bottom: 0px;
+        transform: scale(1);
+    }
+}
+
+.girl{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.girl img{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0px 0px 20px black;
+    cursor: pointer;
+}
+
+.price {
+    position: absolute;
+    width: 100%;
+    bottom: 10px;
+    font-size: 45px;
+    color: yellow;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+
+.off:hover .price {
+    opacity: 1;
+    visibility: visible;
+    bottom: 30px;
+}
+
+
+.about {
+    background: url(https://wallpapercat.com/w/full/4/b/4/584703-3840x2160-desktop-4k-cafe-wallpaper-photo.jpg);
+    background-size: cover;
+    height: 732px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Kaushan Script", cursive;
+}
+
+.pageAbout {
+    height: 600px;
+    width: 100%;
+    margin-top: 85px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page h2 {
+    font-size: 27px;
+}
+
+.page {
+    height: 500px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 15px;
+    padding: 10px;
+    transition: 1s;
+    color: white;
+    position: absolute;
+}
+
+.abt1 {
+    position: absolute;
+    background-color: rgb(3, 33, 109, 0.9);
+    left: 150px;
+    top: 40px;
+    animation: left 5s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+    transform-origin: bottom center;
+    cursor: pointer;
+}
+
+@keyframes left {
+    from {
+        transform: rotateZ(-50deg);
+    }
+
+    to {
+        transform: rotateZ(0deg);
+    }
+}
+
+.abt2 {
+    position: absolute;
+    background-color: rgb(113, 3, 117, 0.9);
+    left: 615px;
+    top: 40px;
+    animation: center 5s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+    transform-origin: bottom center;
+    cursor: pointer;
+}
+
+@keyframes center {
+    from {
+        transform: rotateZ(-50deg);
+    }
+
+    to {
+        transform: rotateZ(0deg);
+    }
+}
+
+.abt3 {
+    background-color: rgb(2, 100, 46, 0.9);
+    position: absolute;
+    right: 150px;
+    top: 40px;
+    animation: right 5s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+    transform-origin: bottom center;
+    cursor: pointer;
+}
+
+@keyframes right {
+    from {
+        transform: rotateZ(-50deg);
+    }
+
+    to {
+        transform: rotateZ(0deg);
+    }
+}
+
+.contact {
+    background: url(https://media.cntravellerme.com/photos/673dbc2dcde8245b679661aa/16:9/w_2560%2Cc_limit/IMG_5097.jpeg);
+    background-size: cover;
+    height: 732px;
+    position: relative;
+}
+
+.top {
+    left: 0px;
+    top: 0px;
+    margin-top: 85px;
+    height: 300px;
+    width: 800px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 30px;
+    position: absolute;
+    animation: conTop 4s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+
+@keyframes conTop {
+    from {
+        left: -600px;
+        top: 0px;
+    }
+
+    to {
+        left: 355px;
+        top: 0px;
+    }
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.social i {
+    height: 120px;
+    width: 120px;
+    font-size: 55px;
+    border: 5px double yellow;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bottom {
+    right: 0px;
+    bottom: 0px;
+    height: 300px;
+    width: 800px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 10px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 30px;
+    font-size: 30px;
+    position: absolute;
+    animation: conBottom 4s linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+}
+
+@keyframes conBottom {
+    from {
+        right: -600px;
+        bottom: 0px;
+    }
+
+    to {
+        right: 355px;
+        bottom: 0px;
+    }
+}
+
+.address i {
+    margin-right: 20px;
+}
+
+@media only screen and (min-width:768px) and (max-width: 1024px) {
+
+    nav {
+        padding: 10px 20px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .links {
+        gap: 20px;
+    }
+
+    a {
+        font-size: 22px;
+    }
+
+    .logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .content {
+        width: 450px;
+        height: 280px;
+        margin-left: 40px;
+    }
+
+    .content h1 {
+        font-size: 35px;
+    }
+
+    span {
+        font-size: 50px;
+    }
+
+    .card {
+        width: 260px;
+        height: 430px;
+    }
+
+    .card img {
+        width: 260px;
+    }
+
+    .off-bg {
+        width: 95%;
+        height: 600px;
+    }
+
+    .off img {
+        width: 250px;
+    }
+
+    .girl img {
+        width: 220px;
+        height: 220px;
+    }
+
+    .price {
+        font-size: 30px;
+    }
+
+    .pageAbout {
+    width: 100%;
+    height: auto;
+    margin-top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    }
+
+    .page {
+    position: static;
+    width: 220px;
+    height: 420px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    }
+
+    .page h2 {
+        font-size: 20px;
+    }
+
+    .contact {
+        min-height: 100vh;
+        padding: 120px 20px 50px;
+        gap: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .top, .bottom {
+        position: static;
+        width: 75%;
+        height: 250px;
+    }
+
+    .top {
+        margin-top: 0px;
+    }
+
+    .bottom {
+        font-size: 22px;
+    }
+
+    .social i {
+        width: 80px;
+        height: 80px;
+        font-size: 35px;
+    }
+
+    .address {
+        font-size: 22px;
+    }
+}
+
+@media only screen and (min-width: 300px) and (max-width: 767px) {
+
+    nav {
+        height: 85px;
+        flex-direction: row;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .links {
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+
+        background: rgba(0,0,0,0.95);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 25px;
+        padding: 20px 0;
+
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: 0.5s;
+    }
+
+    #menu-check:checked ~ .links {
+        transform: scaleY(1);
+    }
+
+    a {
+        font-size: 22px;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .name {
+        font-size: 10px;
+    }
+
+    .home {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .content {
+        width: 90%;
+        height: 250px;
+        margin-left: 0px;
+    }
+
+    .content h1 {
+        font-size: 28px;
+    }
+
+    span {
+        font-size: 40px;
+    }
+
+    .menu {
+        height: auto;
+        padding: 120px 20px 50px;
+    }
+
+    .slider {
+        gap: 20px;
+    }
+
+    .card {
+        width: 220px;
+        height: 390px;
+    }
+
+    .card img {
+        width: 220px;
+    }
+
+    .card h1 {
+        font-size: 24px;
+    }
+
+    button {
+        width: 120px;
+        height: 35px;
+    }
+
+    .offer {
+        height: auto;
+        padding: 120px 0px 50px;
+    }
+
+    .off-bg {
+        position: relative;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .img1,
+    .img2,
+    .img3,
+    .img4 {
+        position: static;
+        transform: scale(0.8);
+        animation: none;
+    }
+
+    .off img {
+        width: 100%;
+    }
+
+    .girl {
+        position: static;
+        transform: none;
+    }
+
+    .girl img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .price {
+        font-size: 25px;
+    }
+
+    .about {
+        height: auto;
+        padding: 120px 20px 50px;
+    }
+
+    .pageAbout {
+        height: auto;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .page {
+        position: static;
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        padding: 20px;
+        animation: none;
+        transform: rotate(0deg);
+    }
+
+    .page h2 {
+        font-size: 20px;
+    }
+
+    .contact {
+        height: auto;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+        margin-top: 0px;
+    }
+
+    .top,
+    .bottom {
+        position: static;
+        width: 100%;
+        height: 220px;
+        padding: 10px 20px;
+        animation: none;
+        transform: none;
+    }
+
+    .social {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .social i {
+        width: 50px;
+        height: 50px;
+        font-size: 30px;
+    }
+
+    .address {
+        font-size: 18px;
+    }
+}
